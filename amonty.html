@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Amonty 🎉</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Sacramento&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: linear-gradient(120deg,#ff9a9e 0%, #fad0c4 25%, #fbc2eb 50%, #a6c1ee 75%, #84fab0 100%);
+    --accent: #ff6b81;
+    --soft: #ffd6e0;
+    --dark: #222;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--bg1);
+    overflow:hidden;
+    color:var(--dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Container */
+  .stage{
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:20px;
+  }
+
+  /* Screen layout */
+  .screen{
+    width:100%;
+    max-width:920px;
+    height:calc(100vh - 40px);
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    backdrop-filter: blur(6px) saturate(120%);
+    transition: transform .7s ease, opacity .6s ease;
+  }
+
+  /* Hide screens by default */
+  .screen.hidden{opacity:0; transform:scale(.98) translateY(10px); pointer-events:none}
+
+  /* Center content */
+  .content{
+    text-align:center;
+    width:100%;
+  }
+
+  h1.main{
+    font-size: clamp(28px, 4vw, 46px);
+    margin:0 0 14px;
+    letter-spacing:0.6px;
+    font-weight:700;
+  }
+
+  p.lead{
+    margin:0 0 26px;
+    font-size: clamp(14px, 2.4vw, 18px);
+    opacity:0.95;
+  }
+
+  /* Cute button */
+  .btn{
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:999px;
+    background:linear-gradient(90deg,#ffb86b,#ff7aa2);
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    font-size:16px;
+    box-shadow: 0 8px 20px rgba(255,122,162,0.18), 0 2px 6px rgba(0,0,0,0.12);
+    transform-origin:center;
+    transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s;
+  }
+  .btn:active{transform:translateY(2px) scale(.99)}
+  .btn:hover{transform:translateY(-6px) scale(1.02)}
+
+  /* sparkle burst */
+  .sparkle{
+    position:absolute;
+    pointer-events:none;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    opacity:0;
+    transition: opacity .4s;
+    filter: drop-shadow(0 8px 18px rgba(255, 200, 255, 0.25));
+  }
+
+  /* CONFETTI pieces */
+  .confetti-piece{
+    position:fixed;
+    width:10px;
+    height:14px;
+    opacity:0;
+    pointer-events:none;
+    transform-origin:center;
+    z-index:1200;
+  }
+
+  /* CAKE area */
+  .cake-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    margin-top:8px;
+  }
+
+  /* Cake base styles using CSS shapes */
+  .cake{
+    width:240px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    filter: drop-shadow(0 12px 28px rgba(0,0,0,0.18));
+    transform-origin:center;
+  }
+
+  .layer{
+    width:100%;
+    height:46px;
+    border-radius:18px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .layer.top{ height:38px; border-radius:16px; margin-bottom:-10px; z-index:3}
+  .layer.mid{ height:48px; border-radius:18px; margin-bottom:-10px; z-index:2}
+  .layer.bot{ height:60px; border-radius:20px; z-index:1}
+
+  .icing{
+    position:absolute;
+    top:-10px;
+    left:0;
+    right:0;
+    height:22px;
+    border-radius:14px 14px 60px 60px;
+    background:linear-gradient(90deg,#fff1f5,#ffe6f0);
+    box-shadow:inset 0 -6px 10px rgba(255,200,230,0.25);
+    z-index:4;
+  }
+
+  .candles{
+    display:flex;
+    gap:10px;
+    position:absolute;
+    top:-28px;
+    z-index:6;
+  }
+
+  .candle{
+    width:8px;
+    height:26px;
+    background:linear-gradient(180deg,#ffd3d3,#ff7aa2);
+    border-radius:3px;
+    position:relative;
+    transform-origin:bottom center;
+  }
+
+  .flame{
+    width:10px;
+    height:14px;
+    background: radial-gradient(circle at 35% 35%, #fff3b0 0%, #ffd34d 20%, #ff6b6b 70%);
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%) rotate(-8deg);
+    border-radius:50% 50% 30% 30%;
+    filter: blur(.6px);
+    animation: flicker 900ms infinite;
+  }
+
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scaleY(1)}
+    50%{transform:translateX(-52%) scaleY(.86)}
+    100%{transform:translateX(-50%) scaleY(1)}
+  }
+
+  .number{
+    font-family: "Pacifico", "Sacramento", cursive;
+    font-size:44px;
+    color:white;
+    background: linear-gradient(90deg,#ffd6ea,#ff7aa2);
+    padding:6px 14px;
+    border-radius:20px;
+    box-shadow: 0 6px 22px rgba(255,120,150,0.28), 0 0 36px rgba(255,120,160,0.12);
+    transform:translateY(-18px);
+  }
+
+  /* Glow around number */
+  .number.glow{
+    animation: glowPulse 1600ms infinite;
+  }
+  @keyframes glowPulse{
+    0%{box-shadow: 0 6px 22px rgba(255,120,150,0.28), 0 0 8px rgba(255,120,160,0.08)}
+    50%{box-shadow: 0 10px 44px rgba(255,120,150,0.4), 0 0 20px rgba(255,120,160,0.18)}
+    100%{box-shadow: 0 6px 22px rgba(255,120,150,0.28), 0 0 8px rgba(255,120,160,0.08)}
+  }
+
+  /* Final message style */
+  .final{
+    padding:28px;
+    border-radius:16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+    max-width:780px;
+  }
+  .final .handwriting{
+    font-family: "Sacramento", "Pacifico", cursive;
+    font-size: clamp(18px, 3.6vw, 28px);
+    color:#3b2b2a;
+    margin:0 0 14px;
+    line-height:1.3;
+  }
+
+  .math-love{
+    margin:12px 0 18px;
+    color:#3b2b2a;
+    font-size:16px;
+    background:linear-gradient(90deg,#fff7fb,#fefcf6);
+    padding:12px 14px;
+    border-radius:12px;
+    box-shadow: 0 12px 30px rgba(110,80,120,0.06);
+  }
+
+  .note{
+    font-size:13px;
+    color:#645557;
+    opacity:.95;
+    margin-top:8px;
+  }
+
+  /* Floating hearts */
+  .heart {
+    width:20px;
+    height:20px;
+    position:fixed;
+    left:10%;
+    bottom:-60px;
+    opacity:0.95;
+    transform:translateY(0) scale(1);
+    pointer-events:none;
+    z-index:1000;
+  }
+  .heart:before, .heart:after{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:16px;
+    background:#ff7aa2;
+    border-radius:50px 50px 0 0;
+    transform-origin:center;
+  }
+  .heart:before{left:5px; transform:rotate(-45deg)}
+  .heart:after{left:-1px; transform:rotate(45deg)}
+  .heart.float { animation: floatUp 6000ms linear infinite; }
+  @keyframes floatUp{
+    0%{transform: translateY(0) scale(.9); opacity:0.9}
+    50%{transform: translateY(-220px) scale(1.1); opacity:0.55}
+    100%{transform: translateY(-480px) scale(.95); opacity:0}
+  }
+
+  /* small responsive tweaks */
+  @media (max-width:520px){
+    .cake{width:180px}
+    .number{font-size:34px; padding:4px 12px}
+    .btn{font-size:15px; padding:10px 16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- 1. Intro screen -->
+  <section id="screen1" class="screen">
+    <div class="content">
+      <h1 class="main">Hello to your special day</h1>
+      <p class="lead">Amonty — this little surprise is all for you 🎀</p>
+      <button id="startBtn" class="btn">Let's Celebrate</button>
+    </div>
+    <!-- tiny sparkle graphic -->
+    <svg class="sparkle" width="220" height="220" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet">
+      <g stroke="none" fill="none">
+        <circle cx="110" cy="110" r="60" fill="rgba(255,255,255,0.06)"></circle>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Celebration (confetti + cake) -->
+  <section id="screen2" class="screen hidden" style="background:linear-gradient(180deg,#ffd8e6 0%, #ffeef6 100%);">
+    <div class="content">
+      <div class="cake-wrap">
+        <div id="confettiHolder"></div>
+
+        <div class="cake" id="cake">
+          <div class="candles" aria-hidden="true">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+
+          <div style="position:relative; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div class="layer top" style="background: linear-gradient(90deg,#fff6f9,#ffdfe8); width:88%;">
+              <div class="icing"></div>
+            </div>
+            <div class="layer mid" style="background: linear-gradient(90deg,#ffe6f3,#ffd1e8); width:98%;"></div>
+            <div class="layer bot" style="background: linear-gradient(90deg,#ffd9ea,#ffcadb); width:100%;"></div>
+
+            <div class="number glow">19</div>
+          </div>
+        </div>
+
+        <p class="lead" style="margin-top:12px; color:#6b3b4a">Blow the candles</p>
+        <button id="blowBtn" class="btn" style="background:linear-gradient(90deg,#a7ffeb,#7afcff); color:#04303a">I blew them!</button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Final message -->
+  <section id="screen3" class="screen hidden">
+    <div class="content">
+      <div class="final">
+        <p class="handwriting">May all your dreams come true, my favorite engineer.<br>
+        I hope we stay together forever, and you will always be one of the best parts of my life.</p>
+
+        <div class="math-love">
+          <!-- creative math-style message -->
+          <strong>Our friendship = ∑(laughter × support) for n → ∞</strong>
+          <div style="margin-top:8px;">
+            We are a constant that never decays; when life gives variables, we solve them together. ♥
+          </div>
+        </div>
+
+        <p class="note">This entire code was written especially for you, Amonty. — With love 💖</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- floating hearts container -->
+  <div id="hearts" aria-hidden="true"></div>
+
+</div>
+
+<script>
+  // Selections
+  const screen1 = document.getElementById('screen1');
+  const screen2 = document.getElementById('screen2');
+  const screen3 = document.getElementById('screen3');
+  const startBtn = document.getElementById('startBtn');
+  const blowBtn = document.getElementById('blowBtn');
+  const confettiHolder = document.getElementById('confettiHolder');
+  const hearts = document.getElementById('hearts');
+
+  // Util: sleep
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+
+  // Start -> Celebration
+  startBtn.addEventListener('click', async () => {
+    // small sparkle
+    sparkOnce();
+
+    // transition
+    screen1.classList.add('hidden');
+    await wait(480);
+    screen2.classList.remove('hidden');
+
+    // confetti explosion & small pop sound (if allowed)
+    runConfetti(28);
+    // scale cake in
+    const cake = document.getElementById('cake');
+    cake.style.transform = 'scale(.92)';
+    setTimeout(()=> cake.style.transform = 'scale(1)', 50);
+
+    // slight heart floats start
+    startHearts();
+  });
+
+  // Blow candles -> final message
+  blowBtn.addEventListener('click', async () => {
+    // extinguish flames visually
+    document.querySelectorAll('.flame').forEach(f => {
+      f.style.animation = 'none';
+      f.style.opacity = '0';
+      f.style.transform = 'translateY(-6px) scale(.8)';
+    });
+
+    // tiny sparkle + confetti shower
+    runConfetti(18, {gravity: 0.7});
+    sparkleBig();
+
+    // then move to final screen
+    screen2.classList.add('hidden');
+    await wait(700);
+    screen3.classList.remove('hidden');
+
+    // add handwriting entrance
+    document.querySelector('.handwriting').style.transform = 'translateY(0)';
+  });
+
+  /* ---------- Confetti Implementation ---------- */
+  function randomRange(min, max){ return Math.random()*(max-min)+min }
+
+  function runConfetti(count = 20, opts = {}){
+    const gravity = opts.gravity ?? 0.9;
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = (50 + randomRange(-35,35)) + '%';
+      el.style.top = (30 + randomRange(-8,12)) + '%';
+      el.style.width = (8 + Math.random()*10)+'px';
+      el.style.height = (10 + Math.random()*12)+'px';
+      el.style.background = randomColor();
+      el.style.opacity = 1;
+      el.style.transform = 'rotate('+randomRange(0,360)+'deg)';
+      document.body.appendChild(el);
+
+      // animate using requestAnimationFrame
+      const startX = window.innerWidth * (parseFloat(el.style.left)/100);
+      const startY = window.innerHeight * (parseFloat(el.style.top)/100);
+      let vx = randomRange(-2, 2) * (Math.random()*2);
+      let vy = randomRange(-1, 1) + 1;
+      let rot = randomRange(-8,8);
+      let life = 0;
+      const maxLife = 220 + Math.random()*120;
+
+      function frame(){
+        life++;
+        vy += 0.04 * gravity; // gravity effect
+        const x = startX + vx * life;
+        const y = startY + vy * life;
+        el.style.transform = 'translate('+x+'px,'+y+'px) rotate('+(rot*life/6)+'deg)';
+        el.style.opacity = 1 - life/maxLife;
+        if(y > window.innerHeight + 60 || life > maxLife){
+          el.remove();
+        } else {
+          requestAnimationFrame(frame);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+
+  function randomColor(){
+    const colors = ['#ff7aa2','#ffd36b','#7afcff','#a7ffeb','#c6b3ff','#ffd6ea','#ffb1d6'];
+    return colors[Math.floor(Math.random()*colors.length)];
+  }
+
+  /* ---------- Sparkles ---------- */
+  function sparkOnce(){
+    const s = document.querySelector('.sparkle');
+    s.style.opacity = 1;
+    s.style.transform = 'translate(-50%,-50%) scale(1.06)';
+    setTimeout(()=>{ s.style.opacity = 0; s.style.transform = 'translate(-50%,-50%) scale(.96)'; }, 900);
+  }
+
+  function sparkleBig(){
+    // do multiple small confetti + a quick circle flash
+    runConfetti(36, {gravity:1});
+    // tiny background flash (temporary)
+    const el = document.createElement('div');
+    el.style.position='fixed';
+    el.style.left=0; el.style.top=0; el.style.right=0; el.style.bottom=0;
+    el.style.background='radial-gradient(circle at 40% 40%, rgba(255,255,255,0.18), rgba(255,255,255,0))';
+    el.style.pointerEvents='none';
+    el.style.zIndex=800;
+    el.style.opacity=0;
+    el.style.transition='opacity .36s ease';
+    document.body.appendChild(el);
+    requestAnimationFrame(()=> el.style.opacity=1);
+    setTimeout(()=> el.style.opacity=0, 200);
+    setTimeout(()=> el.remove(), 600);
+  }
+
+  /* ---------- Floating Hearts ---------- */
+  function startHearts(){
+    // create a few hearts periodically
+    for(let i=0;i<6;i++){
+      setTimeout(()=> spawnHeart(i), i*800);
+    }
+    // continue some random hearts
+    setInterval(()=> spawnHeart(), 4200);
+  }
+
+  function spawnHeart(seed){
+    const h = document.createElement('div');
+    h.className = 'heart float';
+    h.style.left = (10 + Math.random()*80) + '%';
+    h.style.bottom = '-80px';
+    h.style.opacity = 0.95;
+    h.style.transform = 'translateY(0) scale('+(0.8 + Math.random()*0.5)+')';
+    document.body.appendChild(h);
+    // remove after animation completes (~7s)
+    setTimeout(()=> h.remove(), 7800);
+  }
+
+  /* Accessibility: allow Enter key on start button */
+  startBtn.addEventListener('keyup', (e)=> { if(e.key === 'Enter') startBtn.click(); });
+
+  // Small initial micro-animations
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // gently float the start screen sparkle
+    const s = document.querySelector('.sparkle');
+    s.style.transition = 'transform 2.8s ease-in-out';
+    setInterval(()=> { s.style.transform = 'translate(-50%,-50%) scale(1.02) rotate(3deg)'; setTimeout(()=> s.style.transform='translate(-50%,-50%) scale(0.98) rotate(-2deg)', 1400); }, 2200);
+  });
+
+  /* Optional: Respect reduced motion */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced){
+    // stop confetti & animations if user prefers reduced motion
+    document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+    document.querySelectorAll('.flame').forEach(f => f.style.animation='none');
+  }
+
+</script>
+
+</body>
+</html>
